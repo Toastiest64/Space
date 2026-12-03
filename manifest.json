@@ -1,0 +1,96 @@
+{
+ "version": "bed777ce61669301",
+ "built": 1796096012,
+ "assetFiles": 1703,
+ "assetBytes": 114439224,
+ "files": [
+  {
+   "name": "libg.wasm.gz",
+   "path": "engine/libg.wasm.949649c0.gz",
+   "sha256": "949649c0a9a79ef5f3ebbf95c99b817b26b15b5c87de71b050823f0874304f23",
+   "size": 17124243,
+   "raw": 126792447,
+   "kind": "wasm"
+  },
+  {
+   "name": "libg.img.gz",
+   "path": "engine/libg.img.8678912b.gz",
+   "sha256": "8678912ba0e5bc758c77af1f27aa921eea7d61a649909b1f5c4fd8ccbed29b49",
+   "size": 3958197,
+   "raw": 10223616,
+   "kind": "img"
+  },
+  {
+   "name": "libg.js",
+   "path": "engine/libg.js",
+   "sha256": "d09c4882fd1be3bda829797b0012a49d09b87fff6f65c90dbd17cae4642de9cf",
+   "size": 249703,
+   "raw": 249703,
+   "kind": "glue"
+  },
+  {
+   "name": "assets.000.gz",
+   "path": "assets/assets.000.b4edf0b5.gz",
+   "sha256": "b4edf0b5a875cd21e2032696a760c78bb5b870a0a8662ffe01b7d52b56aa9b94",
+   "size": 9125985,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.001.gz",
+   "path": "assets/assets.001.e968559a.gz",
+   "sha256": "e968559ab1e1977247e16fa3a7644f3709c461e59d07ca4be5db6040e3027119",
+   "size": 3714584,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.002.gz",
+   "path": "assets/assets.002.aaad0362.gz",
+   "sha256": "aaad036236c94ce839a85189e7014a5e001a716b33990a0a2d6c4f59e3d1f6b1",
+   "size": 2681232,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.003.gz",
+   "path": "assets/assets.003.b187cfba.gz",
+   "sha256": "b187cfbab7f4e1e2548df414837c7ea7cf91712ed864b533c2b14fea6a2b291a",
+   "size": 2727827,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.004.gz",
+   "path": "assets/assets.004.ed5640e7.gz",
+   "sha256": "ed5640e73ff37b87deffb1b2f0289879960757520be12c8eb860aaba3dec6e0a",
+   "size": 3283671,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.005.gz",
+   "path": "assets/assets.005.3f71c12b.gz",
+   "sha256": "3f71c12bb3106654d3acb115230a4544cc4590b530a42248cf6d868cfef88bdb",
+   "size": 3013830,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.006.gz",
+   "path": "assets/assets.006.8df38322.gz",
+   "sha256": "8df38322b4251ff211c0883d2327af54a4d7fafccbe5040b923131a8882f8edc",
+   "size": 4496686,
+   "raw": 14680064,
+   "kind": "assets"
+  },
+  {
+   "name": "assets.007.gz",
+   "path": "assets/assets.007.66cc4cfc.gz",
+   "sha256": "66cc4cfc188968fe42397059ca03c564a1d7491b6b3448a52d22267a9d0262ea",
+   "size": 5816794,
+   "raw": 11678776,
+   "kind": "assets"
+  }
+ ]
+}
