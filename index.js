@@ -77,7 +77,7 @@
 
     const glue = man.files.find((f) => f.kind === 'glue');
     if (!glue) throw new Error('manifest has no glue script');
-    await fetchChecked(glue);   // verify it before running it
+    await fetchChecked(glue);
 
 
     let imgBytes = null;
