@@ -1,4 +1,3 @@
-// Adds the cross-origin isolation headers to every response, so hosts without them (e.g. GitHub Pages) can run threaded wasm.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
