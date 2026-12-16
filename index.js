@@ -83,6 +83,45 @@
     let imgBytes = null;
     if (blobs['libg.img']) imgBytes = new Uint8Array(await (await fetch(blobs['libg.img'])).arrayBuffer());
     say('Starting…', 100);
+    // Saves: the guest keeps its state under /fs (settings, highscores, progress). MEMFS forgets it on reload,
+    // so mount IndexedDB at /fs, load the saved tree before main runs, and persist every write automatically.
+    // The database name includes the game folder because the ports share one GitHub Pages origin.
+    const setupSaves = () => {
+      let idbfs, F, dbName, mount, queue, dep = false, done = false;
+      try {
+        idbfs = Module.IDBFS; F = Module.FS;
+        if (!idbfs || !F || !idbfs.mount || !idbfs.syncfs || !idbfs.getDB || !idbfs.queuePersist ||
+            !Module.addRunDependency || !Module.removeRunDependency) return;
+        const folder = location.pathname.replace(/[^/]*$/, '').replace(/^\/+|\/+$/g, '');
+        dbName = 'toastcomp-save-' + (folder ? folder.replace(/\//g, '-') : 'root');
+        const getDB = idbfs.getDB;
+        idbfs.getDB = (name, cb) => getDB(name === '/fs' ? dbName : name, cb);
+        if (!F.analyzePath('/fs').exists) F.mkdir('/fs');
+        mount = F.mount(idbfs, { autoPersist: true }, '/fs').mount;
+        // Populate runs the mount's write hooks; pause persistence until the whole saved tree is back in memory,
+        // or a half-loaded tree could be written over the database and drop the files not copied yet.
+        queue = idbfs.queuePersist;
+        idbfs.queuePersist = () => {};
+        Module.addRunDependency('saves-load'); dep = true;
+      } catch (e) {
+        if (queue && idbfs) idbfs.queuePersist = queue;
+        if (dep) Module.removeRunDependency('saves-load');
+        console.warn('[save] disabled:', e);
+        return;
+      }
+      const finish = (err) => {
+        if (done) return;
+        done = true;
+        idbfs.queuePersist = queue;
+        if (err) console.warn('[save] could not load saves:', err);
+        Module.removeRunDependency('saves-load');
+      };
+      try { idbfs.syncfs(mount, true, finish); } catch (e) { finish(e); }
+      setTimeout(() => finish('timed out'), 15000);
+      const flush = () => { try { if (!done) return; idbfs.queuePersist(mount); } catch (e) {} };
+      addEventListener('pagehide', flush);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+    };
     window.Module = {
       canvas: document.getElementById('canvas'),
       locateFile: (n) => blobs[n] || n,
@@ -106,7 +145,7 @@
         assets = null; 
       }, () => {
         if (imgBytes) { FS.writeFile('/libg.img', imgBytes); imgBytes = null; }
-      }],
+      }, setupSaves],
     };
 
     const canvas = Module.canvas;
