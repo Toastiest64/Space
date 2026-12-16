@@ -109,18 +109,28 @@
         console.warn('[save] disabled:', e);
         return;
       }
+      let timer;
+      const flush = () => {
+        if (!done) return;
+        try { idbfs.syncfs(mount, false, () => {}); } catch (e) {}
+      };
+      const onHidden = () => { if (document.visibilityState === 'hidden') flush(); };
       const finish = (err) => {
         if (done) return;
         done = true;
-        idbfs.queuePersist = queue;
-        if (err) console.warn('[save] could not load saves:', err);
+        clearTimeout(timer);
+        if (err) {
+          // Keep persistence off for this session: a late or partial populate must not overwrite the database.
+          console.warn('[save] could not load saves:', err);
+        } else {
+          idbfs.queuePersist = queue;
+          addEventListener('pagehide', flush);
+          document.addEventListener('visibilitychange', onHidden);
+        }
         Module.removeRunDependency('saves-load');
       };
+      timer = setTimeout(() => finish('timed out'), 15000);
       try { idbfs.syncfs(mount, true, finish); } catch (e) { finish(e); }
-      setTimeout(() => finish('timed out'), 15000);
-      const flush = () => { try { if (!done) return; idbfs.queuePersist(mount); } catch (e) {} };
-      addEventListener('pagehide', flush);
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
     };
     window.Module = {
       canvas: document.getElementById('canvas'),
